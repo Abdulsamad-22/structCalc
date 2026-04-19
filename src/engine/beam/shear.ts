@@ -17,6 +17,29 @@ import { BeamInput, ReactionResult, Load } from "@/src/types";
 
 // SHEAR AT A SINGLE POINT x
 // Sums all vertical forces strictly to the LEFT of x
+// function shearAtPoint(
+//   x: number,
+//   beamInput: BeamInput,
+//   reactions: ReactionResult[],
+// ): number {
+//   let V = 0;
+
+//   // Add contributions from reactions to the LEFT of x
+//   // A reaction is upward (+ve) so it increases shear
+//   for (const reaction of reactions) {
+//     if (reaction.position < x) {
+//       V += reaction.vertical;
+//     }
+//   }
+
+//   // Add contributions from loads to the LEFT of x
+//   for (const load of beamInput.loads) {
+//     V += shearContributionOfLoad(load, x);
+//   }
+
+//   return V;
+// }
+
 function shearAtPoint(
   x: number,
   beamInput: BeamInput,
@@ -24,15 +47,17 @@ function shearAtPoint(
 ): number {
   let V = 0;
 
-  // Add contributions from reactions to the LEFT of x
-  // A reaction is upward (+ve) so it increases shear
+  // Include reactions at positions strictly less than x
+  // For x values like 0.0001 (our "after" points), this correctly
+  // includes a reaction sitting at position 0
+  // For x values like -0.0001 (our "before" points), this correctly
+  // excludes a reaction sitting at position 0
   for (const reaction of reactions) {
     if (reaction.position < x) {
       V += reaction.vertical;
     }
   }
 
-  // Add contributions from loads to the LEFT of x
   for (const load of beamInput.loads) {
     V += shearContributionOfLoad(load, x);
   }
@@ -205,23 +230,46 @@ export interface SFDResult {
 function findZeroCrossings(points: SFDPoint[]): number[] {
   const crossings: number[] = [];
 
-  for (let i = 0; i < points.length - 1; i++) {
-    const p1 = points[i];
-    const p2 = points[i + 1];
+  // Filter out the exact-zero points that sit at discontinuities
+  // These are not real zero crossings — they are artifacts of the
+  // three-point jump representation (x-0.0001, x, x+0.0001)
+  // A real zero crossing is where shear smoothly passes through zero
+  // under a UDL, not where it jumps from +ve to -ve through a point load
+  const meaningfulPoints = points.filter((p) => {
+    // Keep all points EXCEPT those at exactly zero that are
+    // sandwiched between a positive and negative neighbour
+    // (those are jump artifacts, not real crossings)
+    const idx = points.indexOf(p);
+    if (Math.abs(p.shear) > 0.001) return true; // not near zero — keep
+    if (idx === 0 || idx === points.length - 1) return true; // beam ends — keep
 
-    // Skip if same sign or both zero
+    const prev = points[idx - 1];
+    const next = points[idx + 1];
+
+    // If neighbours have opposite signs, this zero point is a jump artifact
+    if (prev && next && Math.sign(prev.shear) !== Math.sign(next.shear)) {
+      return false; // exclude this artifact point
+    }
+
+    return true;
+  });
+
+  for (let i = 0; i < meaningfulPoints.length - 1; i++) {
+    const p1 = meaningfulPoints[i];
+    const p2 = meaningfulPoints[i + 1];
+
     if (p1.shear === 0 && p2.shear === 0) continue;
     if (Math.sign(p1.shear) === Math.sign(p2.shear)) continue;
+    if (p1.shear === 0 || p2.shear === 0) continue;
 
     // Linear interpolation to find exact crossing
-    // x_zero = x1 + (x2 - x1) × |V1| / (|V1| + |V2|)
     const x =
       p1.x +
       (p2.x - p1.x) *
         (Math.abs(p1.shear) / (Math.abs(p1.shear) + Math.abs(p2.shear)));
 
-    // Avoid duplicates from the x± points near discontinuities
-    const isDuplicate = crossings.some((c) => Math.abs(c - x) < 0.001);
+    // Deduplicate with reasonable tolerance
+    const isDuplicate = crossings.some((c) => Math.abs(c - x) < 0.05);
     if (!isDuplicate) {
       crossings.push(parseFloat(x.toFixed(4)));
     }
