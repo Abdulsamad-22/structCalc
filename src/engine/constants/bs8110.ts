@@ -1,3 +1,62 @@
+import type { LoadCase, Load } from "@/src/types/loads";
+
+// Partial safety factors for loads at ULS
+// BS 8110-1:1997 Table 2.1
+export const ULS_LOAD_FACTORS: Record<LoadCase, number> = {
+  dead: 1.4, // γf for dead load (adverse)
+  imposed: 1.6, // γf for imposed load
+  wind: 1.4, // γf for wind load
+  factored: 1.0, // already factored — apply no further factor
+};
+
+// SLS load factors — serviceability limit state
+// Used for deflection checks
+export const SLS_LOAD_FACTORS: Record<LoadCase, number> = {
+  dead: 1.0,
+  imposed: 1.0,
+  wind: 1.0,
+  factored: 1.0,
+};
+
+// Apply a load factor to a single load magnitude
+export function applyLoadFactor(
+  magnitude: number,
+  loadCase: LoadCase,
+  limitState: "ULS" | "SLS" = "ULS",
+): number {
+  const factors = limitState === "ULS" ? ULS_LOAD_FACTORS : SLS_LOAD_FACTORS;
+  return magnitude * factors[loadCase];
+}
+
+// Factor all loads in a beam for a given limit state
+// Returns a new array of loads with factored magnitudes
+export function factorLoads(
+  loads: Load[],
+  limitState: "ULS" | "SLS" = "ULS",
+): Load[] {
+  return loads.map((load) => {
+    const factor =
+      limitState === "ULS"
+        ? ULS_LOAD_FACTORS[load.loadCase]
+        : SLS_LOAD_FACTORS[load.loadCase];
+
+    switch (load.type) {
+      case "point":
+        return { ...load, magnitude: load.magnitude * factor };
+      case "udl":
+        return { ...load, magnitude: load.magnitude * factor };
+      case "triangular":
+        return {
+          ...load,
+          startMagnitude: load.startMagnitude * factor,
+          endMagnitude: load.endMagnitude * factor,
+        };
+      case "moment":
+        return { ...load, magnitude: load.magnitude * factor };
+    }
+  });
+}
+
 export const LOAD_FACTORS = {
   // Adverse dead load — when dead load increases the effect
   DEAD_ADVERSE: 1.4,
@@ -107,7 +166,7 @@ export function selectBars(
   asRequired: number,
   fy: 460 | 250 = 460,
 ): { count: number; diameter: BarSize; label: string; area: number } {
-  const prefix = fy === 460 ? "T" : "R";
+  const prefix = fy === 460 ? "Y" : "R";
 
   // Try from largest bar downward — engineers prefer fewer larger bars
   // unless spacing rules prevent it (spacing checked separately)
