@@ -78,6 +78,7 @@ describe("BMD — simply supported beam, point loads", () => {
           position: 0.5,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P2",
@@ -85,6 +86,7 @@ describe("BMD — simply supported beam, point loads", () => {
           position: 1.5,
           magnitude: 20,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -126,6 +128,7 @@ describe("BMD — simply supported beam, point loads", () => {
           position: 3,
           magnitude: 40,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -172,6 +175,7 @@ describe("BMD — simply supported beam, point loads", () => {
           position: 2,
           magnitude: 30,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P2",
@@ -179,6 +183,7 @@ describe("BMD — simply supported beam, point loads", () => {
           position: 4,
           magnitude: 30,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -228,6 +233,7 @@ describe("BMD — simply supported beam, UDL", () => {
           endPosition: 6,
           magnitude: 12,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -279,6 +285,7 @@ describe("BMD — simply supported beam, UDL", () => {
           endPosition: 3,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -333,6 +340,7 @@ describe("BMD — simply supported beam, UDL", () => {
           endPosition: 6,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P1",
@@ -340,6 +348,7 @@ describe("BMD — simply supported beam, UDL", () => {
           position: 2,
           magnitude: 20,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -402,6 +411,7 @@ describe("BMD — overhanging beams", () => {
           position: 0,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P2",
@@ -409,6 +419,7 @@ describe("BMD — overhanging beams", () => {
           position: 4,
           magnitude: 20,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -456,6 +467,7 @@ describe("BMD — overhanging beams", () => {
           position: 0.5,
           magnitude: 15,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P2",
@@ -463,6 +475,7 @@ describe("BMD — overhanging beams", () => {
           position: 2,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -514,6 +527,7 @@ describe("BMD — overhanging beams", () => {
           position: 0.5,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "W1",
@@ -522,6 +536,7 @@ describe("BMD — overhanging beams", () => {
           endPosition: 2.5,
           magnitude: 30,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -553,6 +568,7 @@ describe("BMD — boundary conditions", () => {
           position: 1,
           magnitude: 15,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P2",
@@ -560,6 +576,7 @@ describe("BMD — boundary conditions", () => {
           position: 4,
           magnitude: 25,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "W1",
@@ -568,6 +585,7 @@ describe("BMD — boundary conditions", () => {
           endPosition: 5,
           magnitude: 8,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -612,6 +630,7 @@ describe("BMD — boundary conditions", () => {
           position: 0,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P2",
@@ -619,6 +638,7 @@ describe("BMD — boundary conditions", () => {
           position: 4,
           magnitude: 20,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -643,6 +663,7 @@ describe("BMD — working output", () => {
           position: 3,
           magnitude: 40,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -664,6 +685,7 @@ describe("BMD — working output", () => {
           position: 3,
           magnitude: 40,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });

@@ -113,6 +113,7 @@ describe("SFD — simply supported beam, point loads", () => {
           position: 0.5,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P2",
@@ -120,6 +121,7 @@ describe("SFD — simply supported beam, point loads", () => {
           position: 1.5,
           magnitude: 20,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -158,6 +160,7 @@ describe("SFD — simply supported beam, point loads", () => {
           position: 3,
           magnitude: 40,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -195,6 +198,7 @@ describe("SFD — simply supported beam, point loads", () => {
           position: 0,
           magnitude: 50,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -236,6 +240,7 @@ describe("SFD — simply supported beam, UDL", () => {
           endPosition: 6,
           magnitude: 12,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -279,6 +284,7 @@ describe("SFD — simply supported beam, UDL", () => {
           endPosition: 6,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P1",
@@ -286,6 +292,7 @@ describe("SFD — simply supported beam, UDL", () => {
           position: 2,
           magnitude: 20,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -325,6 +332,7 @@ describe("SFD — simply supported beam, UDL", () => {
           endPosition: 3,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -384,6 +392,7 @@ describe("SFD — overhanging beams", () => {
           position: 0,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P2",
@@ -391,6 +400,7 @@ describe("SFD — overhanging beams", () => {
           position: 4,
           magnitude: 20,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -448,6 +458,7 @@ describe("SFD — overhanging beams", () => {
           position: 0.5,
           magnitude: 10,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "W1",
@@ -456,6 +467,7 @@ describe("SFD — overhanging beams", () => {
           endPosition: 2.5,
           magnitude: 30,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -503,6 +515,7 @@ describe("SFD — zero crossings", () => {
           position: 2,
           magnitude: 30,
           direction: "down",
+          loadCase: "factored",
         },
         {
           id: "P2",
@@ -510,6 +523,7 @@ describe("SFD — zero crossings", () => {
           position: 4,
           magnitude: 30,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -532,6 +546,7 @@ describe("SFD — working output", () => {
           position: 3,
           magnitude: 40,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
@@ -559,6 +574,7 @@ describe("SFD — working output", () => {
           position: 3,
           magnitude: 40,
           direction: "down",
+          loadCase: "factored",
         },
       ],
     });
