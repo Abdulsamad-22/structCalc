@@ -5,6 +5,10 @@ export type LoadType =
   | "triangular"
   | "moment";
 
+export type LoadCase = "dead" | "imposed" | "wind" | "factored";
+// "factored" means the user has already applied their own factors
+// "dead" | "imposed" | "wind" means we apply BS 8110 factors
+
 export type LoadDirection = "down" | "up";
 
 export interface PointLoad {
@@ -12,6 +16,7 @@ export interface PointLoad {
   position: number;
   magnitude: number;
   direction: LoadDirection;
+  loadCase: LoadCase;
   type: "point";
   label?: "string";
 }
@@ -23,6 +28,7 @@ export interface UDL {
   startPosition: number;
   endPosition: number;
   direction: LoadDirection;
+  loadCase: LoadCase;
   label?: string;
 }
 
@@ -34,6 +40,7 @@ export interface TriangularLoad {
   startMagnitude: number;
   endMagnitude: number;
   direction: LoadDirection;
+  loadCase: LoadCase;
   label?: string;
 }
 
@@ -43,6 +50,7 @@ export interface MomentLoad {
   position: number;
   magnitude: number;
   direction: "clockwise" | "anticlockwise";
+  loadCase: LoadCase;
   label?: string;
 }
 
